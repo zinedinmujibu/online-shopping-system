@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><th:block th:replace="~{fragments/layout :: head('Welcome')}"></th:block></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+<main class="container py-4 py-lg-5">
+	<section class="hero-panel p-4 p-md-5 mb-5">
+		<div class="row align-items-center g-4">
+			<div class="col-lg-7">
+				<p class="eyebrow">Thoughtful finds, everyday value</p>
+				<h1 class="display-4 fw-bold mb-3">Make room for <span class="text-accent">good things.</span></h1>
+				<p class="lead text-secondary mb-4">Explore practical tech and wardrobe essentials in one simple demo store.</p>
+				<a class="btn btn-primary btn-lg" th:href="@{/shop}">Shop now <span aria-hidden="true">→</span></a>
+			</div>
+			<div class="col-lg-5">
+				<div class="hero-art" aria-label="Featured product illustration" role="img">
+					<div class="art-sun"></div><div class="art-box">N</div><div class="art-caption">A little more everyday.</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="mb-5">
+		<div class="section-heading">
+			<div><p class="eyebrow">Browse your way</p><h2>Explore categories</h2></div>
+			<a th:href="@{/shop}" class="text-link">View the full shop →</a>
+		</div>
+		<div class="row g-3">
+			<div class="col-md-6">
+				<a class="category-tile category-tech" th:href="@{/shop(category='ELECTRONICS')}">
+					<span class="category-icon" aria-hidden="true">✦</span><span><strong>Electronics</strong><small>Everyday tech, thoughtfully picked</small></span><span class="tile-arrow">↗</span>
+				</a>
+			</div>
+			<div class="col-md-6">
+				<a class="category-tile category-style" th:href="@{/shop(category='CLOTHING')}">
+					<span class="category-icon" aria-hidden="true">◈</span><span><strong>Clothing</strong><small>Comfortable staples for your rotation</small></span><span class="tile-arrow">↗</span>
+				</a>
+			</div>
+		</div>
+	</section>
+	<section>
+		<div class="section-heading"><div><p class="eyebrow">Picked for you</p><h2>Featured products</h2></div></div>
+		<div class="row g-4">
+			<div class="col-sm-6 col-lg-4" th:each="product : ${featuredProducts}">
+				<article class="product-card h-100">
+					<a class="product-art" th:href="@{/shop/products/{id}(id=${product.product.id})}">
+						<span class="product-art-symbol" aria-hidden="true" th:text="${productStat.index % 2 == 0 ? '✦' : '◈'}">✦</span>
+						<span class="product-badge" th:text="${product.product.category}">FEATURED</span>
+					</a>
+					<div class="p-3">
+						<h3 class="h5 mb-1"><a class="product-title" th:href="@{/shop/products/{id}(id=${product.product.id})}" th:text="${product.product.name}">Product</a></h3>
+						<p class="small text-muted mb-3" th:text="${product.description}">Description</p>
+						<div class="d-flex justify-content-between align-items-center">
+							<strong class="price" th:text="'$' + ${#numbers.formatDecimal(product.product.calculatedPrice, 1, 2)}">$0.00</strong>
+							<a class="btn btn-outline-primary btn-sm" th:href="@{/shop/products/{id}(id=${product.product.id})}">Discover</a>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><th:block th:replace="~{fragments/layout :: head('Choose demo customer')}"></th:block></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+<main class="container py-5">
+	<div class="narrow-content">
+		<p class="eyebrow">Session setup</p><h1 class="mb-2">Choose a demo customer</h1>
+		<p class="text-secondary mb-4">Your cart and checkout history are shown for the selected sample customer.</p>
+		<div class="alert alert-warning"><strong>Demo only:</strong> this session selection is not secure authentication and does not protect customer data.</div>
+		<form class="surface-card p-4" method="post" th:action="@{/customers/select}" th:object="${form}">
+			<label for="customerId" class="form-label">Available sample customers</label>
+			<select id="customerId" class="form-select" th:field="*{customerId}" required>
+				<option value="">Choose a customer…</option>
+				<option th:each="customer : ${customers}" th:value="${customer.id}"
+						th:text="${customer.fullName + ' · ' + customer.email}">Customer</option>
+			</select>
+			<div class="field-error" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}">Select a valid customer</div>
+			<button class="btn btn-primary w-100 mt-4" type="submit">Continue to shop</button>
+		</form>
+	</div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

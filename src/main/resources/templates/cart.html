@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><th:block th:replace="~{fragments/layout :: head('Your cart')}"></th:block></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+<main class="container py-4 py-lg-5">
+	<div class="page-heading mb-4"><div><p class="eyebrow">Your selection</p><h1>Shopping cart</h1><p class="text-secondary mb-0">Shopping as <strong th:text="${customer.fullName}">Customer</strong> · <span th:text="${customer.email}">email</span></p></div><a class="btn btn-outline-primary" th:href="@{/shop}">Continue shopping</a></div>
+	<div class="row g-4" th:if="${!cart.items.isEmpty()}">
+		<div class="col-lg-8">
+			<div class="surface-card p-3 p-md-4">
+				<div class="cart-line" th:each="item : ${cart.items}">
+					<div class="line-icon" aria-hidden="true">✦</div>
+					<div class="flex-grow-1"><h2 class="h6 mb-1" th:text="${item.productName}">Product</h2><span class="small text-muted" th:text="'$' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)} + ' each'">$0.00 each</span></div>
+					<form class="d-flex gap-2 align-items-center" method="post" th:action="@{/cart/items/{id}/update(id=${item.productId})}">
+						<label class="visually-hidden" th:for="'quantity-' + ${item.productId}">Quantity</label>
+						<input class="form-control quantity-input" type="number" min="1" name="quantity" th:id="'quantity-' + ${item.productId}" th:value="${item.quantity}" required>
+						<button class="btn btn-outline-primary btn-sm" type="submit">Update</button>
+					</form>
+					<strong class="line-subtotal" th:text="'$' + ${#numbers.formatDecimal(item.subtotal, 1, 2)}">$0.00</strong>
+					<form method="post" th:action="@{/cart/items/{id}/remove(id=${item.productId})}">
+						<button class="btn btn-link text-danger p-1" type="submit" th:attr="aria-label='Remove ' + ${item.productName}">Remove</button>
+					</form>
+				</div>
+			</div>
+		</div>
+		<aside class="col-lg-4">
+			<div class="surface-card p-4 sticky-summary">
+				<h2 class="h5">Order summary</h2>
+				<div class="summary-row"><span>Items</span><span th:text="${cart.items.size()}">0</span></div>
+				<div class="summary-row total-row"><strong>Grand total</strong><strong class="price" th:text="'$' + ${#numbers.formatDecimal(cart.total, 1, 2)}">$0.00</strong></div>
+				<a class="btn btn-primary w-100 mt-3" th:href="@{/checkout}">Proceed to checkout</a>
+				<form class="mt-2" method="post" th:action="@{/cart/clear}"><button class="btn btn-outline-secondary w-100" type="submit">Clear cart</button></form>
+			</div>
+		</aside>
+	</div>
+	<div class="empty-state" th:if="${cart.items.isEmpty()}">
+		<div class="empty-icon" aria-hidden="true">◇</div><h2>Your cart is ready for something good</h2>
+		<p class="text-secondary">Browse the catalog and add a few favorites.</p><a class="btn btn-primary" th:href="@{/shop}">Explore the shop</a>
+	</div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

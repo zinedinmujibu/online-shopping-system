@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><th:block th:replace="~{fragments/layout :: head('Purchase receipt')}"></th:block></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}" class="no-print"></nav>
+<th:block th:replace="~{fragments/layout :: alerts}" class="no-print"></th:block>
+<main class="container py-4 py-lg-5">
+	<div class="receipt-sheet">
+		<div class="receipt-topline"><div><span class="brand-mark">N</span><span class="fw-bold ms-2">Northstar Market</span></div><span class="receipt-label">PURCHASE RECEIPT</span></div>
+		<div class="receipt-heading">
+			<div><p class="eyebrow">Thank you for your order</p><h1 class="h2">Purchase complete</h1></div>
+			<div class="text-md-end"><span class="small text-muted">Receipt number</span><div class="receipt-number" th:text="${receipt.receiptNumber}">RCP-00000001</div></div>
+		</div>
+		<div class="row g-3 receipt-meta">
+			<div class="col-sm-6"><span>Customer</span><strong th:text="${receipt.customerName}">Customer</strong><small th:text="${receipt.customerEmail}">email</small></div>
+			<div class="col-sm-3"><span>Checkout</span><strong th:text="'#' + ${receipt.checkoutId}">#1</strong></div>
+			<div class="col-sm-3"><span>Purchased</span><strong th:text="${#temporals.format(receipt.purchaseDateTime, 'dd MMM yyyy')}">17 Dec 2026</strong><small th:text="${#temporals.format(receipt.purchaseDateTime, 'HH:mm')}">00:00</small></div>
+		</div>
+		<div class="table-responsive mt-4">
+			<table class="table receipt-table">
+				<thead><tr><th>Product</th><th>Product ID</th><th class="text-end">Qty</th><th class="text-end">Unit price</th><th class="text-end">Subtotal</th></tr></thead>
+				<tbody><tr th:each="item : ${receipt.products}">
+					<td th:text="${item.name}">Product</td><td th:text="${item.productId}">1</td>
+					<td class="text-end" th:text="${item.quantity}">1</td>
+					<td class="text-end" th:text="'$' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)}">$0.00</td>
+					<td class="text-end" th:text="'$' + ${#numbers.formatDecimal(item.subtotal, 1, 2)}">$0.00</td>
+				</tr></tbody>
+			</table>
+		</div>
+		<div class="receipt-total"><span>Grand total</span><strong th:text="'$' + ${#numbers.formatDecimal(receipt.grandTotal, 1, 2)}">$0.00</strong></div>
+		<div class="receipt-payment"><span>Payment status</span><span class="status-chip" th:text="${receipt.paymentStatus}">SUCCESS</span></div>
+		<p class="small text-muted mt-4 mb-0">This receipt is generated from a completed demo checkout. It is not a tax invoice.</p>
+	</div>
+	<div class="d-flex gap-2 justify-content-center mt-4 no-print">
+		<button class="btn btn-primary" type="button" onclick="window.print()">Print receipt</button>
+		<a class="btn btn-outline-primary" th:href="@{/shop}">Continue shopping</a>
+	</div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}" class="no-print"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

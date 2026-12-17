@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><th:block th:replace="~{fragments/layout :: head('Product management')}"></th:block></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<th:block th:replace="~{fragments/layout :: alerts}"></th:block>
+<main class="container py-4 py-lg-5">
+	<div class="page-heading mb-4"><div><p class="eyebrow">Demo admin tools</p><h1>Product management</h1><p class="text-secondary mb-0">Add and remove catalog items using the existing in-memory product service.</p></div></div>
+	<div class="alert alert-warning"><strong>Unprotected demo page:</strong> there is no authentication or authorization in this learning project.</div>
+	<div class="row g-4 mb-5">
+		<div class="col-lg-6">
+			<section class="surface-card p-4 h-100">
+				<h2 class="h4">Add electronics</h2>
+				<form method="post" th:action="@{/admin/products/electronics}" th:object="${electronicsForm}" novalidate>
+					<div class="mb-3"><label class="form-label" for="e-name">Product name</label><input class="form-control" id="e-name" th:field="*{name}" required><div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name error</div></div>
+					<div class="row g-3">
+						<div class="col-6"><label class="form-label" for="e-price">Base price</label><input class="form-control" id="e-price" type="number" step="0.01" min="0" th:field="*{price}" required><div class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price error</div></div>
+						<div class="col-6"><label class="form-label" for="e-months">Warranty (months)</label><input class="form-control" id="e-months" type="number" min="0" th:field="*{warrantyMonths}"><div class="field-error" th:if="${#fields.hasErrors('warrantyMonths')}" th:errors="*{warrantyMonths}">Warranty error</div></div>
+						<div class="col-12"><label class="form-label" for="e-charge">Warranty charge</label><input class="form-control" id="e-charge" type="number" step="0.01" min="0" th:field="*{warrantyCharge}" required><div class="field-error" th:if="${#fields.hasErrors('warrantyCharge')}" th:errors="*{warrantyCharge}">Charge error</div></div>
+					</div>
+					<button class="btn btn-primary mt-3" type="submit">Add electronics</button>
+				</form>
+			</section>
+		</div>
+		<div class="col-lg-6">
+			<section class="surface-card p-4 h-100">
+				<h2 class="h4">Add clothing</h2>
+				<form method="post" th:action="@{/admin/products/clothing}" th:object="${clothingForm}" novalidate>
+					<div class="mb-3"><label class="form-label" for="c-name">Product name</label><input class="form-control" id="c-name" th:field="*{name}" required><div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name error</div></div>
+					<div class="row g-3">
+						<div class="col-6"><label class="form-label" for="c-price">Base price</label><input class="form-control" id="c-price" type="number" step="0.01" min="0" th:field="*{price}" required><div class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price error</div></div>
+						<div class="col-6"><label class="form-label" for="c-discount">Discount (%)</label><input class="form-control" id="c-discount" type="number" step="0.01" min="0" max="100" th:field="*{discountPercentage}" required><div class="field-error" th:if="${#fields.hasErrors('discountPercentage')}" th:errors="*{discountPercentage}">Discount error</div></div>
+						<div class="col-6"><label class="form-label" for="c-size">Size</label><input class="form-control" id="c-size" th:field="*{size}" required><div class="field-error" th:if="${#fields.hasErrors('size')}" th:errors="*{size}">Size error</div></div>
+						<div class="col-6"><label class="form-label" for="c-color">Color</label><input class="form-control" id="c-color" th:field="*{color}" required><div class="field-error" th:if="${#fields.hasErrors('color')}" th:errors="*{color}">Color error</div></div>
+					</div>
+					<button class="btn btn-primary mt-3" type="submit">Add clothing</button>
+				</form>
+			</section>
+		</div>
+	</div>
+	<section>
+		<div class="section-heading"><div><p class="eyebrow">Current in-memory catalog</p><h2>Products <span class="result-count" th:text="${products.size()}">0</span></h2></div></div>
+		<div class="surface-card table-responsive">
+			<table class="table align-middle mb-0">
+				<thead><tr><th>Name</th><th>Category</th><th>Base price</th><th>Final price</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+				<tbody><tr th:each="product : ${products}">
+					<td><strong th:text="${product.name}">Product</strong><small class="d-block text-muted" th:text="'ID ' + ${product.id}">ID</small></td>
+					<td th:text="${product.category}">Category</td>
+					<td th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 2)}">$0.00</td>
+					<td class="price" th:text="'$' + ${#numbers.formatDecimal(product.calculatedPrice, 1, 2)}">$0.00</td>
+					<td class="text-end"><form method="post" th:action="@{/admin/products/{id}/delete(id=${product.id})}" onsubmit="return confirm('Remove this product from the catalog?')"><button class="btn btn-outline-danger btn-sm" type="submit">Remove</button></form></td>
+				</tr></tbody>
+			</table>
+		</div>
+	</section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
